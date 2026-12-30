@@ -152,17 +152,19 @@ export default function Stage({ player: p }: { player: Player }) {
               className={
                 clean
                   ? 'absolute inset-0 h-full w-full object-contain'
-                  : 'max-h-[72vh] max-w-full rounded-[8px]'
+                  : 'h-auto w-auto max-h-[72vh] max-w-full rounded-[8px]'
               }
             />
             <video
               ref={p.videoRef}
               loop
+              muted
+              autoPlay
               playsInline
               preload="auto"
               onPlay={() => p.setPlaying(true)}
               onPause={() => p.setPlaying(false)}
-              className="pointer-events-none absolute h-px w-px opacity-0"
+              className="pointer-events-none absolute h-px w-px opacity-[0.001]"
             />
           </div>
         </div>

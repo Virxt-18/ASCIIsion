@@ -6,6 +6,7 @@ import Stage from './components/Stage';
 import Socials, { GithubIcon } from './components/Socials';
 import { SITE } from './config/site';
 import { useAsciiPlayer } from './hooks/useAsciiPlayer';
+import { FILE_ACCEPT } from './lib/media';
 
 const STEPS = [
   ['Shrink', 'shrink()', 'Each frame is scaled down until one pixel stands for one character.'],
@@ -265,7 +266,7 @@ export default function App() {
                 Choose a video or photo
                 <input
                   type="file"
-                  accept="video/*,image/*"
+                  accept={FILE_ACCEPT}
                   className="sr-only"
                   onChange={(e) => {
                     player.load(e.target.files?.[0]);
@@ -277,6 +278,17 @@ export default function App() {
                 or drag &amp; drop
               </span>
             </div>
+
+            {player.status && (
+              <p
+                role="status"
+                aria-live="polite"
+                className="font-mono-ui mt-3.5 inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-[12px] text-white/80"
+              >
+                <span className="live-dot h-1.5 w-1.5 rounded-full bg-white/80" />
+                {player.status}
+              </p>
+            )}
 
             {player.error && (
               <p
